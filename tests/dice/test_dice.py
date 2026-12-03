@@ -52,3 +52,7 @@ def test_hand_total_is_the_sum_of_the_dice():
 
 def test_hand_total_is_zero_before_the_first_roll():
     assert Hand().total() == 0
+
+
+def test_hand_has_five_dice_by_default():
+    assert len(Hand().dice) == 5

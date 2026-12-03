@@ -8,7 +8,7 @@ your repo.
 This is what you end up with:
 
 | Tool | Used for | Check with |
-|---|---|---|
+|---|---|---| 
 | A bash terminal | Running every command in the course | `bash --version` |
 | Git | Version control, your repo | `git --version` |
 | uv | Installing Python, the project's packages and tools, running them | `uv --version` |

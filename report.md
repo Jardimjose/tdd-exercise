@@ -13,10 +13,11 @@ number you measured, a mistake you made. A general definition without an example
 doc/writing-the-report.md explains what each part should contain, and how it is graded.
 -->
 
-- **Name:** *your name*
-- **Email:** *your email*
-- **Education program:** *your program*
-- **Group in Assignment 2:** *the group, and a link to its repo*
+- **Name:** *Jose Jardim*
+- **Email:** *jose.jardim0142@stud.hkr.se*
+- **Personal Email:** *jardim.j@pm.me*
+- **Education program:** *Bachelor Programme in Software Development - 180 - TBSE3*
+- **Group in Assignment 2:** *Group 15, Project Repo: https://github.com/Jardimjose/tdd-assignment-2*
 - **Video:** *link to your video, 5 to 7 minutes*
 
 ## 1 What I think clean code is, version 1

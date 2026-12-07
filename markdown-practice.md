@@ -69,3 +69,28 @@ In the coverage report in Figure 1 we can see that all the methods from `dice.py
 *Figure 1. The HTML coverage report for `src/dice/dice.py`: 19 statements, none missed, and a green bar on every line, including the `ValueError` on line 11.*
 
 ## Diagrams
+
+```mermaid
+classDiagram
+  Hand *-- Die
+  class Die {
+    +int sides
+    +int value
+    +roll() int
+  }
+  class Hand {
+    +list dice
+    +roll() list
+    +total() int
+  }
+
+
+  ```mermaid
+flowchart TD
+  A[uv run python -m dice] --> B["main()"]
+  B --> C["...: makes 5 Die objects"]
+  C --> D["hand.roll()"]
+  D --> E["... for each die: ..."]
+  E --> F["...: sums the values"]
+  F --> G["print: You rolled: ..."]
+```

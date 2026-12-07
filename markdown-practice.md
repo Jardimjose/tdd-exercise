@@ -40,8 +40,25 @@ What this does is that it initialises the actual number of sides that the die sh
 
 The tests use a fixed random instead of a new random object every time, to make the testing predictable and easier to understand. This way, when we test a total for example or number of sides, we can control what we expect and what it should be much more easily than if it was just a pure random value every test.
 
-
 ## Measurements
+
+We measure the metrics by running the following command:
+
+```bash
+uv run poe metrics
+```
+
+| Method          | Cyclomatic | Cognitive |
+|-----------------|-----------:|----------:|
+| `Die.__init__`  |   3        |    2      |
+| `Die.roll`      |   1        |    0      |
+| `Hand.__init__` |   3        |    1      |
+| `Hand.roll`     |   2        |    0      |
+| `Hand.total`    |   3        |    1      |
+
+By viewing the metrics in the above table we can see that the complexity of the code is rather low, visible by the low scores, where lower is better.
+
+We can see that `Die.__init__` is the most complex in both cyclomatic and cognitive complexity, since it contains an `if` statement as well as the *or* condition for the `_rng` variable which needs to check if the first `rng`parameter is present or not. 
 
 ## Test coverage
 

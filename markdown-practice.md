@@ -83,9 +83,9 @@ classDiagram
     +roll() list
     +total() int
   }
+```
 
-
-  ```mermaid
+```mermaid
 flowchart TD
   A[uv run python -m dice] --> B["main()"]
   B --> C["...: makes 5 Die objects"]

@@ -62,4 +62,10 @@ We can see that `Die.__init__` is the most complex in both cyclomatic and cognit
 
 ## Test coverage
 
+In the coverage report in Figure 1 we can see that all the methods from `dice.py` ran while the tests ran, and that no line is red. It's important to mention that coverage only shows that the lines ran, not that they were checked: that comes from the `assert`s in the tests.
+
+![Coverage report for the dice package: every line is run by a test](img/coverage.png)
+
+*Figure 1. The HTML coverage report for `src/dice/dice.py`: 19 statements, none missed, and a green bar on every line, including the `ValueError` on line 11.*
+
 ## Diagrams

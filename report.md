@@ -15,7 +15,6 @@ doc/writing-the-report.md explains what each part should contain, and how it is 
 
 - **Name:** *Jose Jardim*
 - **Email:** *jose.jardim0142@stud.hkr.se*
-- **Personal Email:** *jardim.j@pm.me*
 - **Education program:** *Bachelor Programme in Software Development - 180 - TBSE3*
 - **Group in Assignment 2:** *Group 15, Project Repo: https://github.com/Jardimjose/tdd-assignment-2*
 - **Video:** *link to your video, 5 to 7 minutes*
@@ -29,6 +28,11 @@ own words, from the code you have met so far.
 Written at the end of exercise 03, before the course has said much about clean code, and committed then. Do not
 change the text afterwards: chapter 11 compares with it, and the commit shows when it was written.
 -->
+I find code easy to read when the variables and method names have clear, written-out words explaining what they do, and when the code is brief. Using things like short letters or names that are only really relevant while the coder is writing it makes it really hard to understand later on.
+
+When it comes to testing, I find that having complicated and nested logic, like a method that handles input, reads a file and updates a display, means the tests need to simulate a lot of things that become hard to implement and recreate. So I believe that having methods that only handle one logic rule or piece of business logic at a time is much better and easier to deal with when testing the code.
+
+When it comes to making changes, these all have the same effects, since bad variable names and congested logic can make it take a lot of time to understand and figure out what needs to be changed, and how, to be improved or even fixed.
 
 ## 2 The project and its tools
 
@@ -36,6 +40,13 @@ change the text afterwards: chapter 11 compares with it, and the commit shows wh
 How a Python project is set up in the course, and the tools that keep it in order: uv, poe, ruff, pytest, coverage.
 Which helped you, which got in your way, and which would you keep in your next project?
 -->
+- **The setup** took some time, but it was really nice having uv.
+- **uv** made it really quick, nearly instant, to get all the required libraries to run the project, and made maintaining the correct versions really easy.
+- **poe** took me some time to understand: exactly what it was doing in the project and how it helped out.
+- **Ruff** was new to me, but I have used ESLint before, so in some ways it was easy to get going with Ruff.
+- **pytest** was, and still kind of is, confusing. I just find it impressive how it is able to find the tests we write without needing much input from the programmer.
+- **coverage** was really nice. I liked how it points you to which lines of the code have not been covered yet, and it really guides you in what should be tested.
+- **Overall**, almost all of these would be great to take to another project, and I would love to try and create a TUI with the Textual library as well.
 
 ### What I did
 

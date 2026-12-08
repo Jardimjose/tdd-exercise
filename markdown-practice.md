@@ -88,9 +88,9 @@ classDiagram
 ```mermaid
 flowchart TD
   A[uv run python -m dice] --> B["main()"]
-  B --> C["...: makes 5 Die objects"]
+  B --> C["Hand(): makes 5 Die objects"]
   C --> D["hand.roll()"]
-  D --> E["... for each die: ..."]
-  E --> F["...: sums the values"]
-  F --> G["print: You rolled: ..."]
+  D --> E["Die.roll() for each die: rng.randint(1, 6)"]
+  E --> F["hand.total(): sums the values"]
+  F --> G["print: You rolled: 1 5 6 1 6 = 19"]
 ```

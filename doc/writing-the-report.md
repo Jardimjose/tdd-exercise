@@ -130,9 +130,12 @@ have the same three parts:
 - **What I did.** What you did with the concept, in the exercises and in Assignment 2, with evidence. Choose the one
   or two examples that say the most, rather than all of them.
 - **An open question.** A question about the concept that the textbook does not settle, and that your work gave you
-  reason to think about. Choose one of the questions below, or ask your own.
+  reason to think about: what in your work raised it, and why it is not obvious, what speaks for each answer. Leave
+  your own answer to the next part. Choose one of the questions below, or ask your own.
 - **What I think now.** Your position on the question, argued from your evidence, with a source from the course (a
   recorded theme, a slide deck, an article in `doc/`).
+
+Keep the three subheadings: they are what the grading looks for.
 
 Questions to start from:
 
@@ -140,7 +143,7 @@ Questions to start from:
 |---|---|
 | 2 The project and its tools | Which tool would you keep in your next project, and which would you swap for one of the alternatives we did not choose? Did a tool ever stop you from doing something you should have done, or let you get away with something you should not? |
 | 3 Unit tests | How did you choose what to test, and which case did you find only when a test failed? What does 100 % coverage tell you, and what does it not? |
-| 4 TDD | Was your red commit real test-first, or did you know the code already? When did writing the test first slow you down, and would you work that way in a hackathon? |
+| 4 TDD | Is TDD a reasonable way to develop today, and does it give better code? Was your red commit real test-first, or did you know the code already? When did writing the test first slow you down, and would you work that way in a hackathon? |
 | 5 Code that is hard to test | Which tests found the bugs: the tests through the user interface, or the unit tests? Which characterisation tests would you keep once the unit tests exist, and which had to change in the refactoring? When is `monkeypatch` the right tool, and when is it a sign that the code should change? |
 | 6 Clean code | Show a place where you broke a rule on purpose, and defend it. Would a new member of your group read your code after the refactoring faster than before? |
 | 7 Metrics | Which number improved without the code getting better? Which metric would you drop, and which would you keep in a real project? |

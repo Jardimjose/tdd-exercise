@@ -69,7 +69,7 @@ def test_the_goal_is_100_when_none_is_given():
 
 
 def test_a_new_turn_total_starts_at_zero(game):
-    pytest.fail("write this test")
+    assert game.turn_total == 0
 
 
 def test_a_goal_of_1_is_allowed():

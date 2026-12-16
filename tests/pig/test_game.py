@@ -50,4 +50,6 @@ def test_a_new_game_is_not_over(game):
 
 
 def test_the_goal_is_100_when_none_is_given():
-    pytest.fail("write this test")
+    game = PigGame(["Ada", "Bo"])
+
+    assert game.goal == 100

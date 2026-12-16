@@ -8,7 +8,7 @@ from pig.game import PigGame
 # New game:
 #   [x] First player starts
 #   [x] Scores start at zero
-#   [ ] Turn total starts at zero
+#   [x] Turn total starts at zero
 #   [x] New game is not over and has no winner
 #   [x] Default goal is 100 when none is given
 #   [ ] Goal of 1 is allowed
@@ -73,7 +73,9 @@ def test_a_new_turn_total_starts_at_zero(game):
 
 
 def test_a_goal_of_1_is_allowed():
-    pytest.fail("write this test")
+    game = PigGame(["Ada", "Bo"], goal=1)
+
+    assert game.goal == 1
 
 
 def test_a_roll_returns_the_value_of_the_die(game):

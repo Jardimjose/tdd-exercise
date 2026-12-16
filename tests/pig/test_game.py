@@ -46,7 +46,7 @@ def test_the_scores_start_at_zero(game):
 
 
 def test_a_new_game_is_not_over(game):
-    pytest.fail("write this test")
+    assert not game.is_over()
 
 
 def test_the_goal_is_100_when_none_is_given():

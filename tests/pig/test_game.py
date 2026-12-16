@@ -1,3 +1,5 @@
+"""Tests for pig.game."""
+
 import pytest
 
 from pig.game import PigGame
@@ -40,6 +42,7 @@ def game():
 
 def test_the_first_player_starts(game):
     assert game.player == "Ada"
+
 
 def test_the_scores_start_at_zero(game):
     assert game.scores == {"Ada": 0, "Bo": 0}

@@ -6,11 +6,11 @@ from pig.game import PigGame
 
 # Test list
 # New game:
-#   [ ] First player starts
-#   [ ] Scores start at zero
+#   [x] First player starts
+#   [x] Scores start at zero
 #   [ ] Turn total starts at zero
-#   [ ] New game is not over and has no winner
-#   [ ] Default goal is 100 when none is given
+#   [x] New game is not over and has no winner
+#   [x] Default goal is 100 when none is given
 #   [ ] Goal of 1 is allowed
 # Rolling:
 #   [ ] Roll returns the die value
@@ -32,6 +32,16 @@ from pig.game import PigGame
 #   [ ] Fewer than 2 players raises ValueError (1 player and 0 players)
 #   [ ] Duplicate player names raise ValueError
 #   [ ] Goal less than 1 raises ValueError
+
+
+class FakeDie:
+    """A stand-in for dice.Die whose rolls are given in advance."""
+
+    def __init__(self, *values: int) -> None:
+        self.values = list(values)
+
+    def roll(self) -> int:
+        return self.values.pop(0)
 
 
 @pytest.fixture
@@ -56,3 +66,93 @@ def test_the_goal_is_100_when_none_is_given():
     game = PigGame(["Ada", "Bo"])
 
     assert game.goal == 100
+
+
+def test_a_new_turn_total_starts_at_zero(game):
+    pytest.fail("write this test")
+
+
+def test_a_goal_of_1_is_allowed():
+    pytest.fail("write this test")
+
+
+def test_a_roll_returns_the_value_of_the_die(game):
+    pytest.fail("write this test")
+
+
+@pytest.mark.parametrize("value", [2, 3, 4, 5, 6])
+def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value):
+    pytest.fail("write this test")
+
+
+def test_a_roll_from_2_to_6_keeps_the_turn(game):
+    pytest.fail("write this test")
+
+
+def test_rolls_add_up_during_a_turn(game):
+    pytest.fail("write this test")
+
+
+def test_rolls_do_not_change_the_score(game):
+    pytest.fail("write this test")
+
+
+def test_a_1_loses_the_turn_total_and_passes_the_turn(game):
+    pytest.fail("write this test")
+
+
+def test_a_1_keeps_the_score(game):
+    pytest.fail("write this test")
+
+
+def test_a_hold_adds_the_turn_total_to_the_score(game):
+    pytest.fail("write this test")
+
+
+def test_a_hold_resets_the_turn_total(game):
+    pytest.fail("write this test")
+
+
+def test_a_hold_without_any_roll_passes_the_turn(game):
+    pytest.fail("write this test")
+
+
+def test_a_hold_passes_the_turn_when_the_game_is_not_won(game):
+    pytest.fail("write this test")
+
+
+@pytest.mark.parametrize("count", [2, 3, 4])
+def test_the_turn_goes_round_to_the_first_player_again(count):
+    pytest.fail("write this test")
+
+
+def test_a_score_above_the_goal_wins(game):
+    pytest.fail("write this test")
+
+
+def test_a_score_exactly_at_the_goal_wins(game):
+    pytest.fail("write this test")
+
+
+def test_no_roll_after_the_game_is_over(game):
+    pytest.fail("write this test")
+
+
+def test_no_hold_after_the_game_is_over(game):
+    pytest.fail("write this test")
+
+
+def test_pig_needs_at_least_two_players():
+    pytest.fail("write this test")
+
+
+def test_pig_needs_at_least_two_players_also_with_none():
+    pytest.fail("write this test")
+
+
+def test_the_players_need_different_names():
+    pytest.fail("write this test")
+
+
+def test_the_goal_must_be_at_least_1():
+    pytest.fail("write this test")

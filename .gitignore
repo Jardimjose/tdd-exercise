@@ -21,3 +21,5 @@ htmlcov/
 
 # The quiz's highscore list, written where you run it
 highscores.json
+
+.vscode/

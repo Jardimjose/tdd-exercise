@@ -13,12 +13,12 @@ from pig.game import PigGame
 #   [x] Default goal is 100 when none is given
 #   [x] Goal of 1 is allowed
 # Rolling:
-#   [ ] Roll returns the die value
-#   [ ] Roll from 2 to 6 adds to turn total
-#   [ ] Roll from 2 to 6 keeps current player
-#   [ ] Multiple rolls in a turn add up in turn total
-#   [ ] Rolls do not change the score
-#   [ ] Rolling a 1 resets turn total to zero and passes turn
+#   [x] Roll returns the die value
+#   [x] Roll from 2 to 6 adds to turn total
+#   [x] Roll from 2 to 6 keeps current player
+#   [x] Multiple rolls in a turn add up in turn total
+#   [x] Rolls do not change the score
+#   [x] Rolling a 1 resets turn total to zero and passes turn
 #   [ ] Rolling a 1 keeps score unchanged
 # Holding:
 #   [ ] Hold adds turn total to current player's score

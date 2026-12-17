@@ -93,7 +93,11 @@ def test_a_roll_returns_the_value_of_the_die(game):
 
 @pytest.mark.parametrize("value", [2, 3, 4, 5, 6])
 def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value):
-    pytest.fail("write this test")
+    game.die = FakeDie(value)
+
+    game.roll()
+
+    assert game.turn_total == value
 
 
 def test_a_roll_from_2_to_6_keeps_the_turn(game):

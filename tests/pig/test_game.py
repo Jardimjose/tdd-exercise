@@ -127,7 +127,13 @@ def test_rolls_do_not_change_the_score(game):
 
 
 def test_a_1_loses_the_turn_total_and_passes_the_turn(game):
-    pytest.fail("write this test")
+    game.die = FakeDie(5, 1)
+    game.roll()
+
+    game.roll()
+
+    assert game.turn_total == 0
+    assert game.player == "Bo"
 
 
 def test_a_1_keeps_the_score(game):

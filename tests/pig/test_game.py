@@ -84,7 +84,11 @@ def test_a_goal_of_1_is_allowed():
 
 
 def test_a_roll_returns_the_value_of_the_die(game):
-    pytest.fail("write this test")
+    game.die = FakeDie(4)
+
+    rolled = game.roll()
+
+    assert rolled == 4
 
 
 @pytest.mark.parametrize("value", [2, 3, 4, 5, 6])

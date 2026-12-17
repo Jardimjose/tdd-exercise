@@ -109,7 +109,12 @@ def test_a_roll_from_2_to_6_keeps_the_turn(game):
 
 
 def test_rolls_add_up_during_a_turn(game):
-    pytest.fail("write this test")
+    game.die = FakeDie(5, 3)
+
+    game.roll()
+    game.roll()
+
+    assert game.turn_total == 8
 
 
 def test_rolls_do_not_change_the_score(game):

@@ -118,7 +118,12 @@ def test_rolls_add_up_during_a_turn(game):
 
 
 def test_rolls_do_not_change_the_score(game):
-    pytest.fail("write this test")
+    game.die = FakeDie(5, 3)
+
+    game.roll()
+    game.roll()
+
+    assert game.scores["Ada"] == 0
 
 
 def test_a_1_loses_the_turn_total_and_passes_the_turn(game):

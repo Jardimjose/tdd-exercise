@@ -137,7 +137,13 @@ def test_a_1_loses_the_turn_total_and_passes_the_turn(game):
 
 
 def test_a_1_keeps_the_score(game):
-    pytest.fail("write this test")
+    game.die = FakeDie(5, 1)
+    game.roll()
+    game.hold()
+
+    game.roll()
+
+    assert game.scores["Ada"] == 5
 
 
 def test_a_hold_adds_the_turn_total_to_the_score(game):

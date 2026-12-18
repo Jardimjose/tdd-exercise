@@ -29,25 +29,23 @@ When it comes to making changes, these all have the same effects, since bad vari
 
 ## 2 The project and its tools
 
-- **The setup** took some time, but it was really nice having uv.
-- **uv** made it really quick, nearly instant, to get all the required libraries to run the project, and made maintaining the correct versions really easy.
-- **poe** took me some time to understand: exactly what it was doing in the project and how it helped out.
-- **Ruff** was new to me, but I have used ESLint before, so in some ways it was easy to get going with Ruff.
-- **pytest** was, and still kind of is, confusing. I just find it impressive how it is able to find the tests we write without needing much input from the programmer.
-- **coverage** was really nice. I liked how it points you to which lines of the code have not been covered yet, and it really guides you in what should be tested.
-- **Overall**, almost all of these would be great to take to another project, and I would love to try and create a TUI with the Textual library as well.
+Setting up the project took a bit of time at first, though `uv` made getting the dependencies in place nearly instant and kept versions easy to track. Coming from ESLint, Ruff felt familiar enough in spirit even when the rules were new to me, while `poe` took longer to click as a task runner. `pytest` still feels a bit magical in how it discovers tests with almost no setup, and coverage was helpful for pointing straight at untested lines—even if I still want to try a Textual TUI on a future project.
 
 ### What I did
 
-I worked directly with the project's task runner and verification setup rather than just reading the game rules: I added CI in `0f41347`, set Ruff aside while `poe check` was failing so I could keep moving, and hit the snag where `pytest` runs against the saved file on disk rather than unsaved buffers in my editor.
+Most of my tooling work revolved around keeping `poe check` moving while still finishing the exercises. I dealt with Ruff earlier in [dec64f7](https://github.com/Jardimjose/tdd-exercise/commit/dec64f7), and I also ended up using AI to implement a CI workflow in [0f41347](https://github.com/Jardimjose/tdd-exercise/commit/0f41347), which only runs `poe test`, not the full check suite. This was done to make viewing the tests easier, but also to reduce my overall workload, since CI was not originally a part of this project. Later, when Ruff complained about `W293` (spaces on an empty line), I set it aside to keep working instead of stopping everything right there, so `poe check` is still failing on that repo state.
 
 ### An open question
 
-When `poe check` fails because of Ruff, is it better to pause work and clear the linter first, or set Ruff aside and fix it later—and how do you keep that compromise from turning into a habit?
+When `poe check` fails because of Ruff, is it better to pause feature work and clear the linter first, or set Ruff aside and fix it later—and how do you keep that compromise from turning into a habit in CI?
+
+- **Fix Ruff before moving on** keeps the repo clean right away and avoids debt piling up, though it breaks flow when a minor style complaint like `W293` interrupts an exercise.
+- **Set it aside and fix it later** protects momentum in the moment, but the risk is real here because CI in [0f41347](https://github.com/Jardimjose/tdd-exercise/commit/0f41347) only runs `poe test`—so lint failures can reach GitHub without anything turning red.
+- **Run `uv run poe fix` first** changes the trade-off for mechanical issues like whitespace, though it still does not catch every rule or replace deciding when to stop.
 
 ### What I think now
 
-The tooling is most useful when it stays fast and predictable, which means treating `poe check` as rails rather than a blocker you bypass. Saving files before running `pytest` and deciding when to defer a Ruff issue (as in `0f41347`) makes the feedback loop easier to trust than ignoring checks.
+After seeing `W293` linger while `poe check` fails, I'd lean toward running `uv run poe fix` and clearing Ruff before committing rather than leaving a "fix it later" gap. That goes against what I actually did when I set Ruff aside, mostly because in the moment finishing the task felt more urgent than policing blank lines—and my CI setup didn't punish me for pushing anyway. Both `doc/tools.md` (which says `uv run poe check` should pass before every commit) and `doc/python-project.md` (which expects CI to run `uv run poe check` on every push) treat that guardrail more strictly than my current workflow. My experience mostly agrees with those docs on why the rule exists, while adding a practical caveat: when CI only runs `poe test` and the linter is noisy, people will still route around it unless fixing it is nearly frictionless.
 
 ## 3 Unit tests
 
@@ -61,6 +59,9 @@ Two commits stood out while doing this:
 - **The 1-roll test:** I had to fix `test_a_1_keeps_the_score` in [d3f4419](https://github.com/Jardimjose/tdd-exercise/commit/d3f4419) because feedback pointed out my test was passing while checking the wrong thing, not because I caught it on my own.
 
 Seeing `>` fail on the exact-goal test showed why the boundary mattered, and checking the 1-roll case against the code helped me see that the original assertion wasn't really proving the rule.
+
+When I flipped `>=` back to `>` on line 55 of `src/pig/game.py` and re-ran the checks, coverage was still 100% regardless of whether the code used `>` or `>=`—only the assertion on the exact-goal test caught the difference.
+
 ### An open question
 
 When coverage is already green, how do you actually figure out which edge cases you missed, and what are the trade-offs?
@@ -146,6 +147,8 @@ the chapters that changed your mind.
 
 ## 12 References
 
+- `doc/tools.md` (guidance on running `uv run poe check` before commits).
+- `doc/python-project.md` (project CI setup expecting `uv run poe check` on pushes).
 - `doc/software-testing.md` (course notes on boundary values, coverage, and mutation testing).
 - Exercise 04: *Unit tests and coverage: test the game of Pig* (section 13).
 - Martin Fowler, *Test Coverage* (`https://martinfowler.com/bliki/TestCoverage.html`).

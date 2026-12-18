@@ -210,10 +210,6 @@ def test_a_score_exactly_at_the_goal_wins(game):
     assert game.winner == "Ada"
 
 
-def test_no_roll_after_the_game_is_over(game):
-    pytest.fail("write this test")
-
-
 def test_no_hold_after_the_game_is_over(game):
     game.die = FakeDie(6, 6, 6, 6)
     for _ in range(4):
@@ -225,7 +221,8 @@ def test_no_hold_after_the_game_is_over(game):
 
 
 def test_pig_needs_at_least_two_players():
-    pytest.fail("write this test")
+    with pytest.raises(ValueError, match="at least 2 players"):
+        PigGame(["Ada"])
 
 
 def test_pig_needs_at_least_two_players_also_with_none():

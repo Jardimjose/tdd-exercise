@@ -21,13 +21,6 @@ doc/writing-the-report.md explains what each part should contain, and how it is 
 
 ## 1 What I think clean code is, version 1
 
-<!--
-Replace this comment with one to three paragraphs: what makes code easy or hard to read, test and change, in your
-own words, from the code you have met so far.
-
-Written at the end of exercise 03, before the course has said much about clean code, and committed then. Do not
-change the text afterwards: chapter 11 compares with it, and the commit shows when it was written.
--->
 I find code easy to read when the variables and method names have clear, written-out words explaining what they do, and when the code is brief. Using things like short letters or names that are only really relevant while the coder is writing it makes it really hard to understand later on.
 
 When it comes to testing, I find that having complicated and nested logic, like a method that handles input, reads a file and updates a display, means the tests need to simulate a lot of things that become hard to implement and recreate. So I believe that having methods that only handle one logic rule or piece of business logic at a time is much better and easier to deal with when testing the code.
@@ -36,10 +29,6 @@ When it comes to making changes, these all have the same effects, since bad vari
 
 ## 2 The project and its tools
 
-<!--
-How a Python project is set up in the course, and the tools that keep it in order: uv, poe, ruff, pytest, coverage.
-Which helped you, which got in your way, and which would you keep in your next project?
--->
 - **The setup** took some time, but it was really nice having uv.
 - **uv** made it really quick, nearly instant, to get all the required libraries to run the project, and made maintaining the correct versions really easy.
 - **poe** took me some time to understand: exactly what it was doing in the project and how it helped out.
@@ -50,19 +39,39 @@ Which helped you, which got in your way, and which would you keep in your next p
 
 ### What I did
 
+I worked directly with the project's task runner and verification setup rather than just reading the game rules: I added CI in `0f41347`, set Ruff aside while `poe check` was failing so I could keep moving, and hit the snag where `pytest` runs against the saved file on disk rather than unsaved buffers in my editor.
+
 ### An open question
 
+When `poe check` fails because of Ruff, is it better to pause work and clear the linter first, or set Ruff aside and fix it later—and how do you keep that compromise from turning into a habit?
+
 ### What I think now
+
+The tooling is most useful when it stays fast and predictable, which means treating `poe check` as rails rather than a blocker you bypass. Saving files before running `pytest` and deciding when to defer a Ruff issue (as in `0f41347`) makes the feedback loop easier to trust than ignoring checks.
 
 ## 3 Unit tests
 
-<!-- Writing tests: what to test, arrange-act-assert, fixtures, parametrize, coverage and what it does not show. -->
-
 ### What I did
 
+The exercise gave us the test names with `pytest.fail`, and I filled in the bodies using the `game` fixture, `FakeDie`, `parametrize`, and `pytest.raises`. I also added edge cases like rolling a 1 when Ada already has points banked. Most of my tests only check one thing at a time—like `scores["Ada"]`, `turn_total`, or an error message—and `test_the_scores_start_at_zero` is the one that checks the whole `scores` dict.
+
+Two commits stood out while doing this:
+
+- **Exact goal bug:** My test for winning at the exact goal failed first in [c46b673](https://github.com/Jardimjose/tdd-exercise/commit/c46b673), and changing `>` to `>=` in `PigGame.hold()` fixed it in [6ffb3ea](https://github.com/Jardimjose/tdd-exercise/commit/6ffb3ea).
+- **The 1-roll test:** I had to fix `test_a_1_keeps_the_score` in [d3f4419](https://github.com/Jardimjose/tdd-exercise/commit/d3f4419) because feedback pointed out my test was passing while checking the wrong thing, not because I caught it on my own.
+
+Seeing `>` fail on the exact-goal test showed why the boundary mattered, and checking the 1-roll case against the code helped me see that the original assertion wasn't really proving the rule.
 ### An open question
 
+When coverage is already green, how do you actually figure out which edge cases you missed, and what are the trade-offs?
+
+- **Reading the docstring closely** (like catching "reaches") is cheap and points straight to the rules, though it is easy to skim past a word.
+- **Testing both sides of comparisons** (below, at, and above the goal) catches off-by-one bugs reliably, though it adds more tests to maintain.
+- **Breaking the code on purpose** to watch a test fail proves a test can catch a regression, though you only catch the mutations you think to try.
+
 ### What I think now
+
+Out of those, I'd lean most on testing both sides of comparisons by habit, because it gives me a concrete checklist instead of just guessing—and it would have caught the exact-goal bug from the start. That habit wouldn't have saved me in `test_a_1_keeps_the_score` ([d3f4419](https://github.com/Jardimjose/tdd-exercise/commit/d3f4419)), though, because that wasn't a comparison bug; it was about setting up a state where right and wrong code actually give different results. Both Martin Fowler's *Test Coverage* and the course notes in `doc/software-testing.md` make the point that high coverage doesn't prove tests are strong, and `doc/software-testing.md` also covers boundary thinking and mutation testing. Doing this by hand showed me two limits those ideas don't erase on their own: manual changes only test the breaks you think to try, and my 1-roll fix was more about test setup and assertions than a boundary check.
 
 ## 4 TDD
 
@@ -137,4 +146,6 @@ the chapters that changed your mind.
 
 ## 12 References
 
-<!-- The sources you refer to in the text: at least one from the course and one from outside it. -->
+- `doc/software-testing.md` (course notes on boundary values, coverage, and mutation testing).
+- Exercise 04: *Unit tests and coverage: test the game of Pig* (section 13).
+- Martin Fowler, *Test Coverage* (`https://martinfowler.com/bliki/TestCoverage.html`).

@@ -24,19 +24,19 @@ from pig.game import PigGame
 #   [x] Hold adds turn total to current player's score
 #   [x] Hold resets turn total to zero
 #   [ ] Hold without any roll keeps score at zero and passes turn
-#   [ ] Hold passes turn to next player when game is not won
+#   [x] Hold passes turn to next player when game is not won
 # Taking turns:
 #   [x] Turn goes round to the first player again (2, 3, and 4 players)
 # Winning / game over:
-#   [ ] Score above goal on hold wins game and sets winner
-#   [ ] Score exactly at goal on hold wins game and sets winner (bug edge case)
-#   [ ] Rolling after game is over raises RuntimeError
+#   [x] Score above goal on hold wins game and sets winner
+#   [x] Score exactly at goal on hold wins game and sets winner (bug edge case)
+#   [x] Rolling after game is over raises RuntimeError
 #   [ ] Holding after game is over raises RuntimeError
 # Games that cannot be created:
-#   [ ] 1 player raises ValueError
-#   [ ] 0 players raises ValueError
-#   [ ] Duplicate player names raise ValueError
-#   [ ] Goal less than 1 raises ValueError
+#   [x] 1 player raises ValueError
+#   [x] 0 players raises ValueError
+#   [x] Duplicate player names raise ValueError
+#   [x] Goal less than 1 raises ValueError
 
 
 class FakeDie:
@@ -222,7 +222,7 @@ def test_no_hold_after_the_game_is_over(game):
     game.hold()
 
     with pytest.raises(RuntimeError, match="the game is over"):
-        game.roll()
+        game.hold()
 
 
 def test_pig_needs_at_least_two_players():

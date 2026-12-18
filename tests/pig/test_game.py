@@ -190,16 +190,24 @@ def test_the_turn_goes_round_to_the_first_player_again(count):
 
 def test_a_score_above_the_goal_wins(game):
     game.goal = 10
-    game.die = FakeDie(5, 5)
+    game.die = FakeDie(5, 6)
 
     game.roll()
     game.roll()
+    game.hold()
 
     assert game.winner == "Ada"
 
 
 def test_a_score_exactly_at_the_goal_wins(game):
-    pytest.fail("write this test")
+    game.goal = 10
+    game.die = FakeDie(5, 5)
+
+    game.roll()
+    game.roll()
+    game.hold()
+
+    assert game.winner == "Ada"
 
 
 def test_no_roll_after_the_game_is_over(game):

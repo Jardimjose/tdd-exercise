@@ -30,8 +30,8 @@ from pig.game import PigGame
 # Winning / game over:
 #   [x] Score above goal on hold wins game and sets winner
 #   [x] Score exactly at goal on hold wins game and sets winner (bug edge case)
-#   [x] Rolling after game is over raises RuntimeError
-#   [ ] Holding after game is over raises RuntimeError
+#   [ ] Rolling after game is over raises RuntimeError
+#   [x] Holding after game is over raises RuntimeError
 # Games that cannot be created:
 #   [x] 1 player raises ValueError
 #   [x] 0 players raises ValueError
@@ -213,6 +213,16 @@ def test_a_score_exactly_at_the_goal_wins(game):
     game.hold()
 
     assert game.winner == "Ada"
+
+
+def test_no_roll_after_the_game_is_over(game):
+    game.die = FakeDie(6, 6, 6, 6)
+    for _ in range(4):
+        game.roll()
+    game.hold()
+
+    with pytest.raises(RuntimeError, match="the game is over"):
+        game.roll()
 
 
 def test_no_hold_after_the_game_is_over(game):

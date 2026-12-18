@@ -52,7 +52,7 @@ class PigGame:
         self._check_not_over()
         self.scores[self.player] += self.turn_total
         self.turn_total = 0
-        if self.scores[self.player] > self.goal:
+        if self.scores[self.player] >= self.goal:
             self.winner = self.player
         else:
             self._next_player()

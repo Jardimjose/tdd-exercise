@@ -1,5 +1,7 @@
 # Methods for Sustainable Programming (DA214A): my exercise repo
 
+[![Tests](https://github.com/Jardimjose/tdd-exercise/actions/workflows/tests.yml/badge.svg)](https://github.com/Jardimjose/tdd-exercise/actions/workflows/tests.yml)
+
 Name: Jose Jardim
 
 My repo for the modules *Test-Driven Development* and *Sustainable Programming*. It started as a copy of the course

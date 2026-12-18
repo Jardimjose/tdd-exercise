@@ -159,11 +159,11 @@ def test_a_hold_adds_the_turn_total_to_the_score(game):
 
 def test_a_hold_resets_the_turn_total(game):
     game.die = FakeDie(5, 2)
-    
+
     game.roll()
     game.roll()
     game.hold()
-    
+
     assert game.turn_total == 0
 
 

@@ -19,7 +19,7 @@ from pig.game import PigGame
 #   [x] Multiple rolls in a turn add up in turn total
 #   [x] Rolls do not change the score
 #   [x] Rolling a 1 resets turn total to zero and passes turn
-#   [ ] Rolling a 1 keeps score unchanged
+#   [x] Rolling a 1 keeps score unchanged
 # Holding:
 #   [x] Hold adds turn total to current player's score
 #   [x] Hold resets turn total to zero

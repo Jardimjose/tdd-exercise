@@ -174,7 +174,12 @@ def test_a_hold_without_any_roll_passes_the_turn(game):
 
 
 def test_a_hold_passes_the_turn_when_the_game_is_not_won(game):
-    pytest.fail("write this test")
+    game.die = FakeDie(5)
+    game.roll()
+
+    game.hold()
+
+    assert game.player == "Bo"
 
 
 @pytest.mark.parametrize("count", [2, 3, 4])
@@ -228,6 +233,7 @@ def test_pig_needs_at_least_two_players():
 def test_pig_needs_at_least_two_players_also_with_none():
     with pytest.raises(ValueError, match="at least 2 players"):
         PigGame([])
+
 
 def test_the_players_need_different_names():
     with pytest.raises(ValueError, match="different names"):

@@ -215,7 +215,13 @@ def test_no_roll_after_the_game_is_over(game):
 
 
 def test_no_hold_after_the_game_is_over(game):
-    pytest.fail("write this test")
+    game.die = FakeDie(6, 6, 6, 6)
+    for _ in range(4):
+        game.roll()
+    game.hold()
+
+    with pytest.raises(RuntimeError, match="the game is over"):
+        game.roll()
 
 
 def test_pig_needs_at_least_two_players():

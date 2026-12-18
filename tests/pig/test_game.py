@@ -226,8 +226,8 @@ def test_pig_needs_at_least_two_players():
 
 
 def test_pig_needs_at_least_two_players_also_with_none():
-    pytest.fail("write this test")
-
+    with pytest.raises(ValueError, match="at least 2 players"):
+        PigGame([])
 
 def test_the_players_need_different_names():
     pytest.fail("write this test")

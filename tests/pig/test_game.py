@@ -30,7 +30,7 @@ from pig.game import PigGame
 # Winning / game over:
 #   [x] Score above goal on hold wins game and sets winner
 #   [x] Score exactly at goal on hold wins game and sets winner (bug edge case)
-#   [ ] Rolling after game is over raises RuntimeError
+#   [x] Rolling after game is over raises RuntimeError
 #   [x] Holding after game is over raises RuntimeError
 # Games that cannot be created:
 #   [x] 1 player raises ValueError
@@ -143,7 +143,7 @@ def test_a_1_keeps_the_score(game):
 
     game.roll()
 
-    assert game.scores["Bo"] == 0
+    assert game.scores["Ada"] == 5
 
 
 def test_a_hold_adds_the_turn_total_to_the_score(game):

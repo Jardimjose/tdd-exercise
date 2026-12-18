@@ -235,4 +235,5 @@ def test_the_players_need_different_names():
 
 
 def test_the_goal_must_be_at_least_1():
-    pytest.fail("write this test")
+    with pytest.raises(ValueError, match="at least 1"):
+        PigGame(["Ada", "Bo"], goal=0)

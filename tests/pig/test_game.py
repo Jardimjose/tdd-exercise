@@ -23,7 +23,7 @@ from pig.game import PigGame
 # Holding:
 #   [x] Hold adds turn total to current player's score
 #   [x] Hold resets turn total to zero
-#   [ ] Hold without any roll keeps score at zero and passes turn
+#   [x] Hold without any roll keeps score at zero and passes turn
 #   [x] Hold passes turn to next player when game is not won
 # Taking turns:
 #   [x] Turn goes round to the first player again (2, 3, and 4 players)
@@ -138,7 +138,10 @@ def test_a_1_loses_the_turn_total_and_passes_the_turn(game):
 
 def test_a_1_keeps_the_score(game):
     game.die = FakeDie(5, 1)
+
     game.roll()
+    game.hold()
+
     game.hold()
 
     game.roll()

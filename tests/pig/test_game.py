@@ -171,6 +171,7 @@ def test_a_hold_without_any_roll_passes_the_turn(game):
     game.hold()
 
     assert game.player == "Bo"
+    assert game.scores["Ada"] == 0
 
 
 def test_a_hold_passes_the_turn_when_the_game_is_not_won(game):

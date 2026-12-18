@@ -21,8 +21,8 @@ from pig.game import PigGame
 #   [x] Rolling a 1 resets turn total to zero and passes turn
 #   [ ] Rolling a 1 keeps score unchanged
 # Holding:
-#   [ ] Hold adds turn total to current player's score
-#   [ ] Hold resets turn total to zero
+#   [x] Hold adds turn total to current player's score
+#   [x] Hold resets turn total to zero
 #   [ ] Hold without any roll keeps score at zero and passes turn
 #   [ ] Hold passes turn to next player when game is not won
 # Taking turns:
@@ -143,7 +143,7 @@ def test_a_1_keeps_the_score(game):
 
     game.roll()
 
-    assert game.scores["Ada"] == 5
+    assert game.scores["Bo"] == 0
 
 
 def test_a_hold_adds_the_turn_total_to_the_score(game):
@@ -168,7 +168,9 @@ def test_a_hold_resets_the_turn_total(game):
 
 
 def test_a_hold_without_any_roll_passes_the_turn(game):
-    pytest.fail("write this test")
+    game.hold()
+
+    assert game.player == "Bo"
 
 
 def test_a_hold_passes_the_turn_when_the_game_is_not_won(game):

@@ -9,7 +9,7 @@
 # [x] 4. the limit is 20 by default
 # [x] 5. the limit can be chosen: HoldAt(10) holds at 10
 # [x] 6. holds below the limit when holding wins the game: score 95, turn total 5, goal 100
-# [ ] 7. rolls when holding is one short of winning: score 95, turn total 4
+# [x] 7. rolls when holding is one short of winning: score 95, turn total 4
 #
 # play_turn
 # [ ] 8. rolls until the strategy holds, then holds: dice 6, 6, 6, 4 give 22, and it is Bo's turn

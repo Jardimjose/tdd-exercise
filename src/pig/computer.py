@@ -2,7 +2,7 @@
 
 
 class HoldAt:
-    def __init__(self, limit):
+    def __init__(self, limit=20):
         self.limit = limit
 
     def wants_to_roll(self, game):

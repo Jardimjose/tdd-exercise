@@ -30,7 +30,6 @@ def game():
     return PigGame(["Ada", "Bo"])
 
 
-@pytest.mark.xfail(strict=True, reason="HoldAt does not decide yet")
 def test_hold_at_20_rolls_when_the_turn_total_is_0(game):
     strategy = HoldAt(20)
 

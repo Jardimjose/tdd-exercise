@@ -29,6 +29,7 @@ def game():
     """A two-player game with the default goal of 100."""
     return PigGame(["Ada", "Bo"])
 
+
 @pytest.mark.parametrize(
     ("turn_total", "expected"),
     [

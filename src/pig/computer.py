@@ -13,3 +13,7 @@ class HoldAt:
         reached_the_limit = game.turn_total >= self.limit
         holding_wins = game.scores[game.player] + game.turn_total >= game.goal
         return not (reached_the_limit or holding_wins)
+
+
+def play_turn(game, strategy):
+    raise NotImplementedError

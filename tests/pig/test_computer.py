@@ -47,16 +47,6 @@ def test_hold_at_20_rolls_below_the_limit_and_holds_at_or_above_it(game, turn_to
     assert strategy.wants_to_roll(game) is expected
 
 
-def test_hold_at_20_rolls_at_19_and_holds_at_25(game):
-    strategy = HoldAt(20)
-
-    game.turn_total = 19
-    assert strategy.wants_to_roll(game)
-
-    game.turn_total = 25
-    assert not strategy.wants_to_roll(game)
-
-
 def test_hold_at_default_limit_is_20():
     strategy = HoldAt()
 

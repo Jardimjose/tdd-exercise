@@ -12,7 +12,7 @@
 # [x] 7. rolls when holding is one short of winning: score 95, turn total 4
 #
 # play_turn
-# [ ] 8. rolls until the strategy holds, then holds: dice 6, 6, 6, 4 give 22, and it is Bo's turn
+# [x] 8. rolls until the strategy holds, then holds: dice 6, 6, 6, 4 give 22, and it is Bo's turn
 # [ ] 9. stops on a 1: dice 5, 1 give a score of 0, and it is Bo's turn
 # [ ] 10. returns the values it rolled: dice 6, 6, 6, 4 return [6, 6, 6, 4]
 # [ ] 11. can win the game: score 95, a 6, and Ada has won

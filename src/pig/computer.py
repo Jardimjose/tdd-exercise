@@ -20,5 +20,6 @@ class HoldAt:
 def play_turn(game, strategy: HoldAt) -> None:
     """Play the current player's turn using strategy."""
     while strategy.wants_to_roll(game):
-        game.roll()
+        if game.roll() == 1:
+            return
     game.hold()

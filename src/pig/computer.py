@@ -25,5 +25,6 @@ def play_turn(game, strategy: HoldAt) -> list[int]:
         rolls.append(value)
         if value == 1:
             return
-    game.hold()
+    if not game.is_over():
+        game.hold()
     return rolls

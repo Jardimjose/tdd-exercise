@@ -102,7 +102,6 @@ def test_play_turn_returns_the_values_it_rolled(game, fake_die):
     assert rolls == [6, 6, 6, 4]
 
 
-@pytest.mark.xfail(strict=True, reason="play_turn holds after winning")
 def test_play_turn_can_win_the_game(game, fake_die):
     game.scores["Ada"] = 95
     game.die = fake_die(6)

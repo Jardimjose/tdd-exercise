@@ -110,3 +110,13 @@ def test_play_turn_can_win_the_game(game, fake_die):
 
     assert game.winner == "Ada"
     assert game.scores["Ada"] == 101
+
+
+def test_a_game_between_two_computer_players_ends():
+    game = PigGame(["Ada", "Bo"])
+    players = {"Ada": HoldAt(20), "Bo": HoldAt(25)}
+
+    while not game.is_over():
+        play_turn(game, players[game.player])
+
+    assert game.scores[game.winner] >= 100

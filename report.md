@@ -76,16 +76,39 @@ Out of those, I'd lean most on testing both sides of comparisons by habit, becau
 
 ## 4 TDD
 
-<!-- Test-driven development: red, green, refactor, and what it did to your code and the way you worked. -->
-
 ### What I did
+
+I implemented the computer player (`HoldAt` and `play_turn` in `src/pig/computer.py`) test-first using Red–Green–Refactor cycles, working one item at a time from a 12-item test list at the top of `tests/pig/test_computer.py`. Most of the new tests started with `@pytest.mark.xfail(strict=True)` so they failed as expected in the Red commit (for example [d481bc4](https://github.com/Jardimjose/tdd-exercise/commit/d481bc4)), then I wrote the smallest amount of code to make them pass, removed the `xfail` marker for the Green commit ([a47c1ac](https://github.com/Jardimjose/tdd-exercise/commit/a47c1ac)), and added type hints and docstrings in a separate Refactor step. I also moved `FakeDie` into `tests/pig/conftest.py` ([1b55b96](https://github.com/Jardimjose/tdd-exercise/commit/1b55b96)) so both test modules could reuse it instead of duplicating the helper.
+
+For `play_turn`, working one test at a time made the edge cases more explicit, such as stopping on a 1 without calling `game.hold()` ([5c9dd01](https://github.com/Jardimjose/tdd-exercise/commit/5c9dd01)) and returning the list of rolled values ([a943040](https://github.com/Jardimjose/tdd-exercise/commit/a943040)). On item 11, I expected the "red" commit ([5db066c](https://github.com/Jardimjose/tdd-exercise/commit/5db066c)) to fail first, but the test already passed so I didn't see a failure proving the test would catch a missing guard. I still added an extra `game.is_over()` check before holding ([5df3b4f](https://github.com/Jardimjose/tdd-exercise/commit/5df3b4f)), which turned out to be unnecessary in that branch and was later removed ([9d40af7](https://github.com/Jardimjose/tdd-exercise/commit/9d40af7)).
+
+Once items 1–12 were green, I ran `src/pig/tournament.py` ([b5c9ee1](https://github.com/Jardimjose/tdd-exercise/commit/b5c9ee1)) ten times (1,000 games each) comparing `HoldAt(20)` and `HoldAt(25)`:
+
+| Run | HoldAt(20) | HoldAt(25) | Margin (25 − 20) | Winner |
+|---:|---:|---:|---:|---|
+| 1 | 485 | 515 | +30 | 25 |
+| 2 | 484 | 516 | +32 | 25 |
+| 3 | 501 | 499 | −2 | 20 |
+| 4 | 499 | 501 | +2 | 25 |
+| 5 | 513 | 487 | −26 | 20 |
+| 6 | 511 | 489 | −22 | 20 |
+| 7 | 485 | 515 | +30 | 25 |
+| 8 | 491 | 509 | +18 | 25 |
+| 9 | 535 | 465 | −70 | 20 |
+| 10 | 489 | 511 | +22 | 25 |
+| **Total** | **4,993** (49.93%) | **5,007** (50.07%) | **+14** | **25 (6–4 runs)** |
+
+The two strategies ended up essentially tied (4,993 vs. 5,007 wins), with single 1,000-game runs ranging between 465 and 535. Running it multiple times kept me from over-reading one run and the sample runs do not show a clear, reliable advantage for either `HoldAt(25)` or `HoldAt(20)`.
 
 ### An open question
 
+Strict TDD felt clear for small, deterministic pieces like `HoldAt.wants_to_roll` and `play_turn`, where every input and outcome can be pinned down with `FakeDie`. What is less obvious is where TDD stops paying off for randomness or larger integration loops—for example, item 12 (`test_a_game_between_two_computer_players_ends`, [5a9ce42](https://github.com/Jardimjose/tdd-exercise/commit/5a9ce42)) passed immediately with the real die. As `doc/test-driven-development.md` notes, TDD fits logic with clear inputs and outputs best, and a test that passes right away can still confirm the design rather than signaling a broken cycle. Even with that framing, I am still unsure how much the test-first approach is worth keeping on wiring code. Making an early Green step pass with a faked return like `return True` ([c5b9d14](https://github.com/Jardimjose/tdd-exercise/commit/c5b9d14)) felt artificial until the next requirement step forced the actual logic.
+
 ### What I think now
 
-## 5 Code that is hard to test
+Writing the test first slowed down the start of each step, but it mostly kept `src/pig/computer.py` focused on what the tests asked for instead of speculative features with the `game.is_over()` guard in [5df3b4f](https://github.com/Jardimjose/tdd-exercise/commit/5df3b4f) as the exception. Using `strict=True` on `xfail` helped catch the unexpected passes, yet tests are still easy to bypass in practice, either by taking the quickest Green shortcut like `return True` in [c5b9d14](https://github.com/Jardimjose/tdd-exercise/commit/c5b9d14) or by skipping a failing Red step as the one that happened in [5db066c](https://github.com/Jardimjose/tdd-exercise/commit/5db066c). That matches the warning in `doc/test-driven-development.md` that a test you have not seen fail might not test anything, and it also shows why the article's claim—that TDD gets every line covered because no code is written without a failing test asking for it—breaks down when you add an unrequested guard. Coverage still caught a gap in my case when the guard from [5df3b4f](https://github.com/Jardimjose/tdd-exercise/commit/5df3b4f) left me around 96% coverage because the branch ran every time but was never false, which eventually led to its removal in [9d40af7](https://github.com/Jardimjose/tdd-exercise/commit/9d40af7). On wiring code like item 12, I would still write the test first as an easy check because it can catch bugs early, or an issue with the `PigGame` state across turns that single-turn tests with `FakeDie` would not. Pairing `uv run poe check` with a quick review of whether either the Red step actually failed or the wiring test stayed green gave me the most reliable signal.
 
+## 5 Code that is hard to test
 <!--
 Code that was not written to be tested: what made it hard (input, output, randomness, time, globals),
 characterisation tests, seams, test doubles and monkeypatch.
@@ -152,3 +175,4 @@ the chapters that changed your mind.
 - `doc/software-testing.md` (course notes on boundary values, coverage, and mutation testing).
 - Exercise 04: *Unit tests and coverage: test the game of Pig* (section 13).
 - Martin Fowler, *Test Coverage* (`https://martinfowler.com/bliki/TestCoverage.html`).
+- `doc/test-driven-development.md` (course article on the red–green–refactor cycle, and the benefits and costs of TDD).

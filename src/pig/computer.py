@@ -17,9 +17,13 @@ class HoldAt:
         return not (reached_the_limit or holding_wins)
 
 
-def play_turn(game, strategy: HoldAt) -> None:
+def play_turn(game, strategy: HoldAt) -> list[int]:
     """Play the current player's turn using strategy."""
+    rolls: list[int] = []
     while strategy.wants_to_roll(game):
-        if game.roll() == 1:
+        value = game.roll()
+        rolls.append(value)
+        if value == 1:
             return
     game.hold()
+    return rolls

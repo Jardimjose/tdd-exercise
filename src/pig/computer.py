@@ -1,13 +1,12 @@
 """Computer players for Pig."""
 
-
 from pig.game import PigGame
 
 
 class HoldAt:
     """A strategy that rolls until a turn total limit or a winning hold is reached."""
 
-    def __init__(self, limit: int=20) -> None:
+    def __init__(self, limit: int = 20) -> None:
         """Create a strategy that holds at limit points, or earlier if holding wins."""
         self.limit = limit
 

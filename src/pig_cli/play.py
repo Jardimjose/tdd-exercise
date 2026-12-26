@@ -6,17 +6,23 @@ replace them.
 
 import random
 import time
+from collections.abc import Callable
 
 GOAL = 100
 COMPUTER_HOLDS_AT = 20
 
 
-def roll_die():
+def roll_die() -> int:
     """Return a random roll of a six-sided die."""
     return random.randint(1, 6)
 
 
-def human_turn(score, roll=roll_die, ask=input, say=print):
+def human_turn(
+    score: int,
+    roll: Callable[[], int] = roll_die,
+    ask: Callable[[str], str] = input,
+    say: Callable[[str], None] = print,
+) -> int:
     """Play your turn and return your new score; a 1 leaves the score unchanged."""
     turn_total = 0
     while True:
@@ -33,7 +39,12 @@ def human_turn(score, roll=roll_die, ask=input, say=print):
         say(f"You rolled a {value}.")
 
 
-def computer_turn(score, roll=roll_die, pause=0.5, say=print):
+def computer_turn(
+    score: int,
+    roll: Callable[[], int] = roll_die,
+    pause: float = 0.5,
+    say: Callable[[str], None] = print,
+) -> int:
     """Play the computer's turn and return its new score; a 1 leaves the score unchanged."""
     turn_total = 0
     while computer_wants_to_roll(score, turn_total):
@@ -49,7 +60,12 @@ def computer_turn(score, roll=roll_die, pause=0.5, say=print):
     return score
 
 
-def play(roll=roll_die, pause=0.5, ask=input, say=print):
+def play(
+    roll: Callable[[], int] = roll_die,
+    pause: float = 0.5,
+    ask: Callable[[str], str] = input,
+    say: Callable[[str], None] = print,
+) -> str:
     """Play a whole game and return the winner, "you" or "computer"."""
     human_score = 0
     computer_score = 0

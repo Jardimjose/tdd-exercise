@@ -109,16 +109,47 @@ Strict TDD felt clear for small, deterministic pieces like `HoldAt.wants_to_roll
 Writing the test first slowed down the start of each step, but it mostly kept `src/pig/computer.py` focused on what the tests asked for instead of speculative features with the `game.is_over()` guard in [5df3b4f](https://github.com/Jardimjose/tdd-exercise/commit/5df3b4f) as the exception. Using `strict=True` on `xfail` helped catch the unexpected passes, yet tests are still easy to bypass in practice, either by taking the quickest Green shortcut like `return True` in [c5b9d14](https://github.com/Jardimjose/tdd-exercise/commit/c5b9d14) or by skipping a failing Red step as the one that happened in [5db066c](https://github.com/Jardimjose/tdd-exercise/commit/5db066c). That matches the warning in `doc/test-driven-development.md` that a test you have not seen fail might not test anything, and it also shows why the article's claim—that TDD gets every line covered because no code is written without a failing test asking for it—breaks down when you add an unrequested guard. Coverage still caught a gap in my case when the guard from [5df3b4f](https://github.com/Jardimjose/tdd-exercise/commit/5df3b4f) left me around 96% coverage because the branch ran every time but was never false, which eventually led to its removal in [9d40af7](https://github.com/Jardimjose/tdd-exercise/commit/9d40af7). On wiring code like item 12, I would still write the test first as an easy check because it can catch bugs early, or an issue with the `PigGame` state across turns that single-turn tests with `FakeDie` would not. Pairing `uv run poe check` with a quick review of whether either the Red step actually failed or the wiring test stayed green gave me the most reliable signal.
 
 ## 5 Code that is hard to test
-<!--
-Code that was not written to be tested: what made it hard (input, output, randomness, time, globals),
-characterisation tests, seams, test doubles and monkeypatch.
--->
 
 ### What I did
 
+For me, what made `play.py` hardest to test was `input()`, since it's quite dynamic—you wait for what the user actually enters from the keyboard, so predicting or passing that in was awkward. `print()` and `random.randint` were also a pain, because one writes straight to the screen and the other always gives a different value, so you can't predict the roll.
+
+Before changing any code, I wrote 14 characterisation tests in [`8c98bf7`](https://github.com/Jardimjose/tdd-exercise/commit/8c98bf7) to get a safety net with 100 % coverage. A characterisation test just pins down what existing code actually does today, bugs and all, so you can tell if a refactoring accidentally breaks something.
+
+A seam is a place where you can plug in different behaviour without rewriting the code around it. The biggest seam I opened was removing the global `scores` dict in [`2efa3ae`](https://github.com/Jardimjose/tdd-exercise/commit/2efa3ae), passing the score in and returning the new one instead:
+
+```python
+# before
+def computer_turn():
+    scores["computer"] += turn_total
+
+
+# after (2efa3ae)
+def computer_turn(score, roll=roll_die, pause=0.5, say=print):
+    score += turn_total
+    return score
+```
+
+Along the way, I also extracted `is_hold` and `computer_wants_to_roll` in [`22d3717`](https://github.com/Jardimjose/tdd-exercise/commit/22d3717), extracted `roll_die` and passed in `roll` and `pause` in [`446086e`](https://github.com/Jardimjose/tdd-exercise/commit/446086e), and added type hints in [`25986d2`](https://github.com/Jardimjose/tdd-exercise/commit/25986d2).
+
+With those seams in place, the unit tests look much cleaner. `dice(...)` and `answers(...)` act as stubs that return predetermined values.
+
+Working through the refactorings, I made a few stupid mistakes that broke parts of it. One that the tests caught right away was when `play` threw away the returned scores instead of keeping them—that broke 7 tests and then all 14. On the other hand, one mistake they missed completely was when `play` returned the score instead of the winner. Even with 100 % coverage, the tests didn't notice because the line still ran
+
 ### An open question
 
+What are the unit tests actually worth, if the characterisation tests caught most of the mistakes?
+
+This came up because while I was refactoring, the characterisation tests caught almost everything I broke, and the unit tests mostly came afterwards. On the side of the characterisation tests, they caught the refactoring mistakes and their file never had to change after `8c98bf7`. On the side of the unit tests, they let you test edges directly—like checking `computer_wants_to_roll(95, 5)` against `(95, 4)` without having to run a whole game. Still, it isn't obvious: rewording one message (`"You rolled a 4"` to `"You rolled 4"`) broke 7 of the 14 characterisation tests, because the other 7 only checked part of the output—but it would also break 2 of the 19 unit tests that compare `"You rolled a 4."`.
+
 ### What I think now
+
+I think the unit tests are worth keeping even when you have characterisation tests, because they test the small rules and edges cases directly. What convinced me most was seeing how cleanly `(95, 5)` versus `(95, 4)` checks the exact winning hold boundary, compared to how much work it takes to set that up through `main()`.
+
+If I were trimming the test suite, I'd keep `test_you_roll_and_hold_then_the_computer_rolls_to_its_limit` to make sure the whole game still works together and I'd drop the parametrized hold-case characterisation test since the unit tests already cover `is_hold` so it a bit less tests would make it easier to go through everything.
+
+As for `monkeypatch`, I'd only use it at the outer boundary when you can't avoid it—like in the `run` fixture for `stdin`, `random.randint`, and `time.sleep` and I'd avoid it inside unit tests. That matches `doc/unit-testing.md`'s point that needing `monkeypatch` is a sign the code is hard to test. Next time, for example in Assignment 2, I'll still start with characterisation tests to lock down the old behaviour, but I'll open seams earlier so I don't need `monkeypatch` to test the logic itself. But also by avoiding the monkeypatch tests it also saves me time by having to go back and refactor or remove tests.
+
 
 ## 6 Clean code
 
@@ -176,3 +207,4 @@ the chapters that changed your mind.
 - Exercise 04: *Unit tests and coverage: test the game of Pig* (section 13).
 - Martin Fowler, *Test Coverage* (`https://martinfowler.com/bliki/TestCoverage.html`).
 - `doc/test-driven-development.md` (course article on the red–green–refactor cycle, and the benefits and costs of TDD).
+- `doc/unit-testing.md` — `monkeypatch` as a sign that code is hard to test
